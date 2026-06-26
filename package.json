@@ -1,0 +1,27 @@
+{
+  "name": "arogyabot-sih",
+  "version": "1.0.0",
+  "description": "ArogyaBot - AI-powered Multilingual Public Health Chatbot for SIH 2025",
+  "main": "index.js",
+  "scripts": {
+    "install:all": "npm install --prefix server && npm install --prefix client",
+    "server": "npm start --prefix server",
+    "server:dev": "npm run dev --prefix server",
+    "client": "npm run dev --prefix client",
+    "dev": "concurrently \"npm run server:dev\" \"npm run client\"",
+    "build": "npm run build --prefix client"
+  },
+  "keywords": [
+    "sih",
+    "healthcare",
+    "chatbot",
+    "claude",
+    "react",
+    "express"
+  ],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  }
+}

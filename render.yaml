@@ -1,0 +1,33 @@
+services:
+  # Express Backend Service
+  - type: web
+    name: arogyabot-backend
+    runtime: node
+    plan: starter
+    buildCommand: npm install --prefix server
+    startCommand: node server/index.js
+    envVars:
+      - key: PORT
+        value: 5000
+      - key: NODE_ENV
+        value: production
+      - key: ANTHROPIC_API_KEY
+        sync: false # User will set this in Render Dashboard
+
+  # React Frontend Static Site
+  - type: static
+    name: arogyabot-frontend
+    runtime: static
+    buildCommand: npm install --prefix client && npm run build --prefix client
+    publishPath: client/dist
+    headers:
+      - path: /*
+        name: Cache-Control
+        value: public, max-age=31536000, immutable
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html
+    envVars:
+      - key: VITE_API_URL
+        value: https://arogyabot-backend.onrender.com # Change to your actual backend URL after deployment

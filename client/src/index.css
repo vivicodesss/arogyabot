@@ -1,0 +1,149 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply text-brand-dark font-sans m-0 p-0 overflow-x-hidden min-h-screen;
+    background: linear-gradient(135deg, #f5e6ff 0%, #ffe8f0 40%, #e8f0ff 100%);
+    background-attachment: fixed;
+  }
+}
+
+/* Custom Scrollbar for Chat and Dashboard elements */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(155, 89, 255, 0.15);
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(155, 89, 255, 0.3);
+}
+
+/* Custom CSS Classes for ArogyaBot Design System */
+
+/* Glassmorphism Panel */
+.glass-panel {
+  background: rgba(255, 255, 255, 0.55);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  box-shadow: 0 8px 32px rgba(180, 160, 255, 0.10);
+  border-radius: 20px;
+}
+
+/* Glassmorphism Panel - Soft Hover Effect */
+.glass-panel-interactive {
+  @apply transition-all duration-300 ease-out cursor-pointer;
+}
+
+.glass-panel-interactive:hover {
+  transform: translateY(-4px);
+  background: rgba(255, 255, 255, 0.65);
+  box-shadow: 0 12px 40px rgba(155, 89, 255, 0.15);
+  border-color: rgba(255, 255, 255, 0.9);
+}
+
+/* Purple Glow for primary buttons and accents */
+.purple-glow {
+  box-shadow: 0 4px 20px rgba(155, 89, 255, 0.35);
+}
+
+.purple-glow-hover:hover {
+  box-shadow: 0 6px 25px rgba(155, 89, 255, 0.5);
+  transform: scale(1.02);
+}
+
+/* Animated Typing Indicator Dots */
+@keyframes bounce {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+.dot-bounce {
+  animation: bounce 1.2s infinite ease-in-out;
+}
+
+.dot-bounce:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.dot-bounce:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+/* Iridescent Voice Orb Animation */
+@keyframes rotateOrb {
+  0% {
+    transform: rotate(0deg) scale(1);
+    filter: hue-rotate(0deg);
+  }
+  50% {
+    transform: rotate(180deg) scale(1.08);
+    filter: hue-rotate(45deg);
+    box-shadow: 0 0 50px rgba(155, 89, 255, 0.6), 0 0 80px rgba(255, 107, 157, 0.4);
+  }
+  100% {
+    transform: rotate(360deg) scale(1);
+    filter: hue-rotate(0deg);
+  }
+}
+
+.voice-orb {
+  background: linear-gradient(45deg, #9B59FF, #FF6B9D, #85e3ff, #9B59FF);
+  background-size: 400% 400%;
+  animation: rotateOrb 8s infinite linear, pulseOrb 3s infinite ease-in-out;
+  box-shadow: 0 0 40px rgba(155, 89, 255, 0.4), 0 0 60px rgba(255, 107, 157, 0.2);
+}
+
+.voice-orb-active {
+  animation: rotateOrb 4s infinite linear, pulseOrb 1.5s infinite ease-in-out;
+  box-shadow: 0 0 60px rgba(155, 89, 255, 0.8), 0 0 100px rgba(255, 107, 157, 0.6);
+}
+
+@keyframes pulseOrb {
+  0%, 100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+/* Micro-animations and transitions */
+.fade-in {
+  animation: fadeIn 0.4s ease-out forwards;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Smooth Navigation Active State */
+.nav-link {
+  @apply flex flex-col items-center justify-center text-brand-muted hover:text-brand-purple transition-colors duration-200 relative py-1;
+}
+
+.nav-link-active {
+  @apply text-brand-purple font-semibold;
+}
