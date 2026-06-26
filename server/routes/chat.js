@@ -4,7 +4,7 @@ const router = express.Router();
 
 router.post("/", async (req, res) => {
   const { message, language, history } = req.body;
-
+console.log(`[${new Date().toISOString()}] Q: ${message} | Lang: ${language}`);
   try {
     const contents = [
       ...(history || []).map(msg => ({
