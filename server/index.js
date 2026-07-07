@@ -2,6 +2,7 @@ import express from 'express';
 import cors from 'cors';
 import dotenv from 'dotenv';
 import chatRouter from './routes/chat.js';
+import whatsappRouter from './routes/whatsapp.js';
 
 // Load environment variables
 dotenv.config();
@@ -10,24 +11,19 @@ console.log("API KEY CHECK:", process.env.GEMINI_API_KEY ? "LOADED ✅" : "NOT F
 const app = express();
 const PORT = process.env.PORT || 5000;
 
-// Configure CORS
-// Allows requests from local Vite server or deployed frontend URL
 const allowedOrigins = [
   'http://localhost:5173',
   'http://localhost:3000',
   'https://arogyabot-client.onrender.com',
   process.env.FRONTEND_URL
 ].filter(Boolean);
+
 app.use(cors({
   origin: (origin, callback) => {
-    // Allow requests with no origin (like mobile apps, curl, or server-to-server requests)
     if (!origin) return callback(null, true);
-    
     const isAllowed = allowedOrigins.some(allowedOrigin => {
-      // Direct match or checks if the origin starts with the allowed origin
       return origin === allowedOrigin || origin.startsWith(allowedOrigin);
     });
-
     if (isAllowed || process.env.NODE_ENV !== 'production') {
       return callback(null, true);
     } else {
@@ -39,16 +35,15 @@ app.use(cors({
   allowedHeaders: ['Content-Type', 'Authorization']
 }));
 
-// Parse JSON request bodies
+// Parse JSON and URL-encoded bodies
 app.use(express.json());
+app.use(express.urlencoded({ extended: false }));
 
-// Logger middleware
 app.use((req, res, next) => {
   console.log(`[${new Date().toISOString()}] ${req.method} ${req.url}`);
   next();
 });
 
-// Health check endpoint
 app.get('/api/health', (req, res) => {
   res.status(200).json({
     status: 'ok',
@@ -57,12 +52,9 @@ app.get('/api/health', (req, res) => {
   });
 });
 
-// Register routes
 app.use('/api/chat', chatRouter);
-import whatsappRouter from './routes/whatsapp.js';
 app.use('/api/whatsapp', whatsappRouter);
 
-// Global error handler
 app.use((err, req, res, next) => {
   console.error('Unhandled Server Error:', err.stack || err.message || err);
   res.status(500).json({
@@ -71,7 +63,6 @@ app.use((err, req, res, next) => {
   });
 });
 
-// Start the server
 app.listen(PORT, () => {
   console.log(`🚀 ArogyaBot backend running on port ${PORT}`);
   console.log(`Environment: ${process.env.NODE_ENV || 'development'}`);
