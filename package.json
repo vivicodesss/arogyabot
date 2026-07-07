@@ -23,5 +23,8 @@
   "license": "ISC",
   "devDependencies": {
     "concurrently": "^8.2.2"
+  },
+  "dependencies": {
+    "twilio": "^6.0.2"
   }
 }

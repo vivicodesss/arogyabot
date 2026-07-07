@@ -59,6 +59,8 @@ app.get('/api/health', (req, res) => {
 
 // Register routes
 app.use('/api/chat', chatRouter);
+import whatsappRouter from './routes/whatsapp.js';
+app.use('/api/whatsapp', whatsappRouter);
 
 // Global error handler
 app.use((err, req, res, next) => {
