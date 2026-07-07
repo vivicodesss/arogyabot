@@ -1,11 +1,12 @@
 import express from "express";
 import twilio from "twilio";
-import { GoogleGenerativeAI } from "@google/generative-ai";
+
 
 const router = express.Router();
 
 router.post("/", async (req, res) => {
   const incomingMsg = req.body.Body;
+  console.log("Incoming WhatsApp message:", incomingMsg);
   const from = req.body.From;
 
   try {
@@ -23,6 +24,7 @@ router.post("/", async (req, res) => {
     });
 
     const data = await response.json();
+    console.log("Gemini response:", JSON.stringify(data, null, 2));
     const reply = data.candidates[0].content.parts[0].text;
 
     const twiml = new twilio.twiml.MessagingResponse();
